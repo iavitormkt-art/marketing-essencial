@@ -1527,7 +1527,7 @@ function telaCancelar() {
     const titulo = c.tipo === "garantia" ? `Você está na garantia de ${c.diasGar} dias`
       : c.tipo === "livre" ? "Seu contrato já cumpriu o prazo" : `Valores do cancelamento (mês ${c.s.mes} de ${a.prazo})`;
     const explica = c.tipo === "garantia" ? "Você cancela sem multa e recebe de volta tudo o que pagou, em até 7 dias úteis, pelo mesmo meio de pagamento. As próximas cobranças são canceladas."
-      : c.tipo === "livre" ? "Você pode cancelar sem multa. O serviço segue por mais 30 dias depois do pedido, como diz o contrato (Cláusula 2.2), e depois as cobranças param."
+      : c.tipo === "livre" ? "Você pode cancelar sem multa. O serviço segue por mais 10 dias depois do pedido, e depois as cobranças param."
       : a.forma === "mensal" ? `As próximas cobranças mensais são canceladas. Pela Cláusula 12.2 do contrato, o valor abaixo é cobrado <b>uma única vez no seu cartão cadastrado</b>.`
       : `Pela Cláusula 12.2 do contrato, devolvemos o que você pagou adiantado, descontados os valores abaixo, em até 7 dias úteis.`;
     const conta = c.linhas.length ? `<table class="conta">${c.linhas.map(([t, v]) => `<tr><td>${esc(t)}</td><td>${brl(v)}</td></tr>`).join("")}
@@ -1571,7 +1571,7 @@ function enviarCancelamento() {
     `Contrato: ${a.prazo} meses, desde ${dataBR(c.s.ini)} (mês ${c.s.mes})`,
     `Motivo: ${cancMotivo}${cancObs.trim() ? ` (${cancObs.trim()})` : ""}`,
     c.tipo === "garantia" ? `Garantia de ${c.diasGar} dias: devolução de ${brl(c.total)}`
-      : c.tipo === "livre" ? "Contrato já cumpriu o prazo: cancelamento sem multa, com aviso de 30 dias"
+      : c.tipo === "livre" ? "Contrato já cumpriu o prazo: cancelamento sem multa, com aviso de 10 dias"
       : c.sentido === "cobrar" ? `Valor do cancelamento (Cláusula 12.2): ${brl(c.total)}, que autorizo cobrar no meu cartão cadastrado`
       : `Valor a devolver (Cláusula 12.2): ${brl(c.total)}`,
     "Li e concordei com os valores no app.",
